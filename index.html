@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tropical Roofing Pty Ltd | North Queensland Roofers</title>
+  <meta name="description" content="Tropical Roofing Pty Ltd - Roof replacements, restoration, repairs, gutters & downpipes across North Queensland. Call 0401 399 024.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #2E7D32;
+      --green-bright: #43A047;
+      --lime: #7CB342;
+      --dark: #111;
+      --off-white: #f7f6f3;
+      --warm-gray: #e8e5df;
+      --text: #222;
+      --text-mid: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ---- PHONE BAR (always visible) ---- */
+    .phone-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: var(--green); color: #fff;
+      display: none; /* shown on mobile only */
+      text-align: center;
+    }
+    .phone-bar a {
+      display: block; padding: 1rem; text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.5px;
+    }
+
+    /* ---- NAV ---- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 4vw, 3rem); height: 64px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.08); }
+    .nav-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--dark); display: flex; align-items: center; gap: 0.6rem; }
+    .nav-brand img { height: 42px; width: auto; border-radius: 4px; }
+    .nav-brand .mark { display: inline-block; background: var(--green); color: #fff; padding: 0.2rem 0.55rem; border-radius: 4px; font-size: 0.75rem; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--text-mid); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links .cta-link { background: var(--dark); color: #fff; padding: 0.5rem 1.2rem; border-radius: 5px; font-weight: 600; }
+    .nav-links .cta-link:hover { background: var(--green); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger svg { display: block; }
+    .mobile-drawer { display: none; position: fixed; top: 64px; left: 0; right: 0; background: #fff; z-index: 999; padding: 1rem 1.5rem 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a { display: block; padding: 0.9rem 0; text-decoration: none; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--warm-gray); font-size: 1rem; }
+    .mobile-drawer a:last-child { border: none; color: var(--green); font-weight: 700; }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 64px clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+      background: var(--dark); color: #fff; position: relative; overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1518736346281-76873166a64a?fm=jpg&q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.45) 100%);
+      z-index: 1;
+    }
+    .hero-grain {
+      position: absolute; inset: 0; z-index: 2; opacity: 0.04; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+    .hero-content { position: relative; z-index: 3; max-width: 820px; }
+    .hero-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--lime); margin-bottom: 1.5rem; padding-left: 2rem; position: relative;
+    }
+    .hero-tag::before { content: ''; position: absolute; left: 0; top: 50%; width: 1.2rem; height: 2px; background: var(--lime); }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.0; letter-spacing: -2px; margin-bottom: 1.5rem; }
+    .hero h1 .line2 { color: var(--lime); }
+    .hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.7); max-width: 520px; line-height: 1.6; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-fill {
+      display: inline-block; padding: 0.9rem 2rem; border-radius: 5px; text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; transition: all 0.2s;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-bright); }
+    .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.3); }
+    .btn-ghost:hover { border-color: #fff; }
+    .hero-phone { display: flex; align-items: center; gap: 0.5rem; margin-top: 3rem; }
+    .hero-phone a { text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.5px; }
+    .hero-phone span { font-size: 0.8rem; color: rgba(255,255,255,0.45); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-right: 0.75rem; }
+
+    /* ---- TICKER ---- */
+    .ticker {
+      background: var(--green); color: #fff; overflow: hidden; white-space: nowrap; padding: 0.7rem 0;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .ticker-inner { display: inline-block; animation: scroll 25s linear infinite; }
+    .ticker-inner span { margin-right: 3rem; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ---- SERVICES ---- */
+    .services { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+    .services-header { max-width: 550px; margin-bottom: 3.5rem; }
+    .services-header h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1rem; }
+    .services-header p { color: var(--text-mid); font-size: 1.05rem; line-height: 1.7; }
+
+    .services-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--warm-gray); border: 1px solid var(--warm-gray); border-radius: 10px; overflow: hidden; }
+    .svc {
+      background: #fff; padding: 2.2rem 1.8rem; position: relative; transition: background 0.25s;
+    }
+    .svc:hover { background: var(--off-white); }
+    .svc-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3rem; color: var(--warm-gray); line-height: 1; margin-bottom: 1rem; }
+    .svc h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .svc p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.65; }
+
+    /* ---- OUR WORK (before/after slider) ---- */
+    .work {
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+      background: var(--dark); color: #fff;
+    }
+    .work-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+    .work-top h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
+    .work-top p { color: rgba(255,255,255,0.5); max-width: 340px; line-height: 1.6; font-size: 0.95rem; }
+
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+    .ba-slider {
+      position: relative; overflow: hidden; border-radius: 10px;
+      background: #222; cursor: col-resize; user-select: none; -webkit-user-select: none;
+      aspect-ratio: 4/3;
+    }
+    .ba-slider img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ba-slider .ba-after-wrap {
+      position: absolute; inset: 0; overflow: hidden; width: 50%;
+    }
+    .ba-slider .ba-after-wrap img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .ba-slider .ba-before-img { position: absolute; inset: 0; }
+    .ba-slider .ba-handle {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: #fff;
+      left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none;
+    }
+    .ba-slider .ba-handle::after {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%; background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .ba-slider .ba-handle::before {
+      content: '\2039  \203A'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 11; font-size: 1.1rem; font-weight: 700; color: var(--dark); letter-spacing: 8px;
+      width: 40px; text-align: center; line-height: 40px;
+    }
+    .ba-slider .ba-tag {
+      position: absolute; top: 1rem; z-index: 5; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.35rem 0.75rem;
+      border-radius: 4px; pointer-events: none;
+    }
+    .ba-slider .ba-tag-before { left: 1rem; background: rgba(0,0,0,0.6); color: #fff; }
+    .ba-slider .ba-tag-after { right: 1rem; background: var(--green); color: #fff; }
+    .ba-slider .ba-caption {
+      position: absolute; bottom: 1rem; left: 1rem; z-index: 5;
+      font-size: 0.82rem; color: rgba(255,255,255,0.7); pointer-events: none;
+      font-weight: 500;
+    }
+
+    .work-hint { margin-top: 1.5rem; color: rgba(255,255,255,0.3); font-size: 0.82rem; text-align: right; }
+
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .work-top { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ---- SPLIT SECTION (why us) ---- */
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 600px;
+    }
+    .split-dark {
+      background: var(--dark); color: #fff;
+      padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .split-dark h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.15; letter-spacing: -1px; margin-bottom: 2rem; }
+    .split-dark h2 em { font-style: normal; color: var(--lime); }
+    .promise-list { list-style: none; }
+    .promise-list li {
+      padding: 1.2rem 0; border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: flex-start; gap: 1rem; font-size: 0.95rem;
+    }
+    .promise-list li:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .promise-list .num {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem;
+      background: rgba(255,255,255,0.08); width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: var(--lime);
+    }
+    .promise-list strong { display: block; margin-bottom: 0.15rem; }
+    .promise-list span { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+
+    .split-green {
+      background: var(--green); color: #fff;
+      padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    }
+    .split-green .big-number { font-family: 'Space Grotesk', sans-serif; font-size: clamp(5rem, 10vw, 9rem); font-weight: 700; line-height: 0.9; opacity: 0.2; margin-bottom: 1.5rem; }
+    .split-green h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .split-green p { color: rgba(255,255,255,0.75); line-height: 1.7; max-width: 400px; margin-bottom: 1.5rem; }
+    .roof-types-list { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .roof-tag {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.45rem 1rem; border-radius: 100px;
+      font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+    }
+
+    /* ---- AREAS (horizontal layout) ---- */
+    .areas {
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+      background: var(--off-white);
+    }
+    .areas-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+    .areas-top h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -1px; max-width: 500px; }
+    .areas-top p { color: var(--text-mid); max-width: 380px; line-height: 1.7; }
+
+    .areas-grid { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .area-chip {
+      padding: 1rem 1.8rem; background: #fff; border-radius: 8px; font-weight: 600; font-size: 1rem;
+      border: 1.5px solid transparent; transition: all 0.2s; cursor: default;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .area-chip:hover { border-color: var(--green); }
+    .area-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .areas-note { margin-top: 1.5rem; color: var(--text-mid); font-size: 0.9rem; }
+
+    /* ---- CTA STRIP ---- */
+    .cta-strip {
+      background: var(--dark); color: #fff;
+      padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+    }
+    .cta-strip h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; }
+    .cta-strip h2 em { font-style: normal; color: var(--lime); }
+    .cta-strip-right { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .cta-strip-phone { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.8rem; text-decoration: none; letter-spacing: -0.5px; }
+    .cta-strip-phone:hover { color: var(--lime); }
+    .cta-strip-or { color: rgba(255,255,255,0.3); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; }
+
+    /* ---- CONTACT ---- */
+    .contact {
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; max-width: 1100px; }
+    .contact-left h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.15; letter-spacing: -1px; margin-bottom: 1.5rem; }
+    .contact-left > p { color: var(--text-mid); line-height: 1.7; margin-bottom: 2.5rem; }
+    .contact-detail { margin-bottom: 1.8rem; }
+    .contact-detail small { display: block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-mid); margin-bottom: 0.25rem; }
+    .contact-detail a, .contact-detail p { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+    .contact-detail a:hover { color: var(--green); }
+
+    .contact-form {
+      background: var(--off-white); border-radius: 12px; padding: clamp(2rem, 4vw, 2.5rem);
+    }
+    .contact-form h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-mid); margin-bottom: 0.35rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 0.75rem 0.9rem; border: 1.5px solid var(--warm-gray); border-radius: 6px;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; background: #fff; transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green); }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .btn-submit {
+      width: 100%; padding: 0.9rem; border: none; border-radius: 6px; cursor: pointer;
+      background: var(--dark); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--green); }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      border-top: 1px solid var(--warm-gray);
+      padding: 3rem clamp(1.5rem, 5vw, 4rem) 2rem;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem; }
+    .footer-brand { max-width: 300px; }
+    .footer-brand img { height: 50px; width: auto; border-radius: 4px; margin-bottom: 0.8rem; }
+    .footer-brand .name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .footer-brand p { color: var(--text-mid); font-size: 0.88rem; line-height: 1.6; }
+    .footer-col h4 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-mid); margin-bottom: 0.8rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.45rem; }
+    .footer-col a { text-decoration: none; font-size: 0.9rem; color: var(--text); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--green); }
+    .footer-line { border-top: 1px solid var(--warm-gray); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; color: var(--text-mid); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .services-row { grid-template-columns: 1fr 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .cta-strip { flex-direction: column; text-align: center; }
+      .cta-strip-right { justify-content: center; }
+      .footer-inner { gap: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+      .phone-bar { display: block; }
+      body { padding-bottom: 56px; }
+      .services-row { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .areas-top { flex-direction: column; align-items: flex-start; }
+      .hero h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PHONE BAR (mobile only) -->
+<div class="phone-bar"><a href="tel:0401399024">Call Now &mdash; 0401 399 024</a></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand"><img src="data:image/jpeg;base64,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" alt="Tropical Roofing Pty Ltd logo"> Tropical Roofing <span class="mark">PTY LTD</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#areas">Areas</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0401399024">0401 399 024</a></li>
+    <li><a href="#contact" class="cta-link">Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</nav>
+<div class="mobile-drawer" id="drawer">
+  <a href="#services" onclick="toggleDrawer()">Services</a>
+  <a href="#work" onclick="toggleDrawer()">Our Work</a>
+  <a href="#areas" onclick="toggleDrawer()">Areas</a>
+  <a href="#contact" onclick="toggleDrawer()">Contact</a>
+  <a href="tel:0401399024">0401 399 024</a>
+  <a href="#contact" onclick="toggleDrawer()">Get a Free Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-tag">North Queensland Roofers</div>
+    <h1>Strong Roofs.<br><span class="line2">Tropical Proof.</span></h1>
+    <p class="hero-desc">We fix, restore, and replace roofs across Queensland. Colorbond, terracotta, tile &mdash; doesn't matter. If it's on top of your house, we'll sort it.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-fill btn-green">Get a Free Quote</a>
+      <a href="#services" class="btn-fill btn-ghost">What We Do</a>
+    </div>
+    <div class="hero-phone">
+      <span>Call direct</span>
+      <a href="tel:0401399024">0401 399 024</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Roof Repairs</span>
+    <span>Roof Restoration</span>
+    <span>Roof Replacements</span>
+    <span>Gutters &amp; Downpipes</span>
+    <span>Free Inspections</span>
+    <span>Colorbond</span>
+    <span>Terracotta</span>
+    <span>Tile</span>
+    <span>Roof Repairs</span>
+    <span>Roof Restoration</span>
+    <span>Roof Replacements</span>
+    <span>Gutters &amp; Downpipes</span>
+    <span>Free Inspections</span>
+    <span>Colorbond</span>
+    <span>Terracotta</span>
+    <span>Tile</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <h2>What we actually do</h2>
+    <p>No sub-contractors, no runaround. Our crew handles everything from a couple of busted tiles to ripping the whole lot off and starting fresh.</p>
+  </div>
+  <div class="services-row">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <h3>Roof Repairs</h3>
+      <p>Leaks, storm damage, wear and tear. We find the problem and fix it properly &mdash; not just a patch job that'll fail next wet season.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <h3>Roof Restoration</h3>
+      <p>Your roof's not done yet. We clean it, repoint it, reseal it, repaint it. Adds years to what you've already got up there.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <h3>Roof Replacements</h3>
+      <p>Sometimes there's no saving it. We'll strip the old roof and put up something new that's actually rated for tropical conditions.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <h3>Gutters &amp; Downpipes</h3>
+      <p>You know what North Queensland rain does to a house with bad gutters. We install them right and replace what's past it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUR WORK -->
+<section class="work" id="work">
+  <div class="work-top">
+    <h2>See the difference.</h2>
+    <p>Real jobs. Drag the slider to compare before and after.</p>
+  </div>
+  <div class="work-grid">
+
+    <!-- Job 1: Two-storey tile restoration — brown to white -->
+    <div class="ba-slider" data-slider>
+      <img class="ba-before-img" src="images/706102162_122100238011332004_4024923120163740256_n.jpg" alt="Before - weathered brown tile roof on two storey home">
+      <div class="ba-after-wrap"><img src="images/705892862_122100238017332004_7116379463960118575_n.jpg" alt="After - bright white restored tile roof"></div>
+      <div class="ba-handle"></div>
+      <span class="ba-tag ba-tag-before">Before</span>
+      <span class="ba-tag ba-tag-after">After</span>
+      <span class="ba-caption">Tile roof restoration</span>
+    </div>
+
+    <!-- Job 2: Old corrugated iron re-roof -->
+    <div class="ba-slider" data-slider>
+      <img class="ba-before-img" src="images/706021186_122100236511332004_2685549231161416613_n.jpg" alt="Before - rusted corrugated iron roof">
+      <div class="ba-after-wrap"><img src="images/707381478_122100236595332004_8007049805820353587_n.jpg" alt="After - new corrugated iron roof"></div>
+      <div class="ba-handle"></div>
+      <span class="ba-tag ba-tag-before">Before</span>
+      <span class="ba-tag ba-tag-after">After</span>
+      <span class="ba-caption">Re-roofing</span>
+    </div>
+
+    <!-- Job 3: Aerial tile restoration — faded red to dark grey -->
+    <div class="ba-slider" data-slider>
+      <img class="ba-before-img" src="images/706021227_122100238047332004_135951247569507490_n.jpg" alt="Before - faded red tile roof aerial view">
+      <div class="ba-after-wrap"><img src="images/705790367_122100258063332004_6181184659848826836_n.jpg" alt="After - dark grey restored tile roof"></div>
+      <div class="ba-handle"></div>
+      <span class="ba-tag ba-tag-before">Before</span>
+      <span class="ba-tag ba-tag-after">After</span>
+      <span class="ba-caption">Tile roof restoration</span>
+    </div>
+
+  </div>
+  <p class="work-hint">Drag the slider on each photo</p>
+</section>
+
+<!-- SPLIT: WHY US + ROOF TYPES -->
+<section class="split">
+  <div class="split-dark">
+    <h2>Why blokes up here<br>use <em>us</em></h2>
+    <ul class="promise-list">
+      <li>
+        <div class="num">01</div>
+        <div><strong>We show up.</strong><span>No ghosting, no "we'll be there Tuesday maybe." We give you a time and we're there.</span></div>
+      </li>
+      <li>
+        <div class="num">02</div>
+        <div><strong>Honest pricing.</strong><span>We quote it, we stick to it. No surprise charges after the scaffolding's up.</span></div>
+      </li>
+      <li>
+        <div class="num">03</div>
+        <div><strong>We know tropical.</strong><span>Years working in cyclone country. We don't just know roofs &mdash; we know what North QLD weather does to them.</span></div>
+      </li>
+      <li>
+        <div class="num">04</div>
+        <div><strong>Quality gear.</strong><span>Premium materials rated for the conditions up here, not the cheapest stuff off the shelf.</span></div>
+      </li>
+    </ul>
+  </div>
+  <div class="split-green">
+    <div class="big-number">3</div>
+    <h3>Roof types. All covered.</h3>
+    <p>Colorbond, terracotta, concrete tile &mdash; we've worked on the lot. Whatever's on your house, we know how to handle it.</p>
+    <div class="roof-types-list">
+      <span class="roof-tag">Colorbond Steel</span>
+      <span class="roof-tag">Terracotta Tile</span>
+      <span class="roof-tag">Concrete Tile</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section class="areas" id="areas">
+  <div class="areas-top">
+    <h2>Townsville to Brisbane.<br>We cover it.</h2>
+    <p>We travel across Queensland for the right job. If you're in one of these areas or nearby, give us a ring.</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-chip"><span class="dot"></span> Brisbane</div>
+    <div class="area-chip"><span class="dot"></span> Sunshine Coast</div>
+    <div class="area-chip"><span class="dot"></span> Bundaberg</div>
+    <div class="area-chip"><span class="dot"></span> Rockhampton</div>
+    <div class="area-chip"><span class="dot"></span> Townsville</div>
+  </div>
+  <p class="areas-note">+ all surrounding areas. Not sure if we service your area? Just ask.</p>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <h2>Need a roof looked at?<br><em>Free inspections.</em> No obligation.</h2>
+  <div class="cta-strip-right">
+    <a href="tel:0401399024" class="cta-strip-phone">0401 399 024</a>
+    <span class="cta-strip-or">or</span>
+    <a href="#contact" class="btn-fill btn-green">Send a Message</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <h2>Get in touch</h2>
+      <p>Shoot us a message or just call. We'll come out, have a look at your roof, and give you an honest quote. No charge for the inspection.</p>
+      <div class="contact-detail">
+        <small>Phone</small>
+        <a href="tel:0401399024">0401 399 024</a>
+      </div>
+      <div class="contact-detail">
+        <small>Email</small>
+        <a href="mailto:Tropicalroofingpty@gmail.com">Tropicalroofingpty@gmail.com</a>
+      </div>
+      <div class="contact-detail">
+        <small>Based in</small>
+        <p>North Queensland</p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Request a quote</h3>
+      <form id="quoteForm" onsubmit="handleSubmit(event)">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+        </div>
+        <div class="field">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service">
+            <option value="">Pick one...</option>
+            <option value="repairs">Roof Repairs</option>
+            <option value="restoration">Roof Restoration</option>
+            <option value="replacement">Roof Replacement</option>
+            <option value="gutters">Gutters & Downpipes</option>
+            <option value="inspection">Just an Inspection</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Anything else?</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send It Through</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="data:image/jpeg;base64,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" alt="Tropical Roofing Pty Ltd logo">
+      <div class="name">Tropical Roofing Pty Ltd</div>
+      <p>Strong roofs, built for the tropics. Servicing North Queensland and beyond.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Repairs</a></li>
+        <li><a href="#services">Restoration</a></li>
+        <li><a href="#services">Replacements</a></li>
+        <li><a href="#services">Gutters</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Areas</h4>
+      <ul>
+        <li><a href="#areas">Brisbane</a></li>
+        <li><a href="#areas">Sunshine Coast</a></li>
+        <li><a href="#areas">Bundaberg</a></li>
+        <li><a href="#areas">Rockhampton</a></li>
+        <li><a href="#areas">Townsville</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0401399024">0401 399 024</a></li>
+        <li><a href="mailto:Tropicalroofingpty@gmail.com">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-line">
+    <span>&copy; 2026 Tropical Roofing Pty Ltd</span>
+    <span>ABN pending</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', function() {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile drawer
+  function toggleDrawer() {
+    document.getElementById('drawer').classList.toggle('open');
+  }
+  document.getElementById('hamburger').addEventListener('click', toggleDrawer);
+
+  // Form -> mailto
+  function handleSubmit(e) {
+    e.preventDefault();
+    var f = e.target;
+    var subject = encodeURIComponent('Quote Request from ' + f.name.value);
+    var body = encodeURIComponent(
+      'Name: ' + f.name.value + '\n' +
+      'Phone: ' + f.phone.value + '\n' +
+      'Email: ' + f.email.value + '\n' +
+      'Service: ' + f.service.value + '\n\n' + f.message.value
+    );
+    window.location.href = 'mailto:Tropicalroofingpty@gmail.com?subject=' + subject + '&body=' + body;
+  }
+
+  // Before/after sliders
+  document.querySelectorAll('[data-slider]').forEach(function(slider) {
+    var afterWrap = slider.querySelector('.ba-after-wrap');
+    var afterImg = afterWrap.querySelector('img');
+    var handle = slider.querySelector('.ba-handle');
+    var dragging = false;
+
+    function syncAfterWidth() {
+      afterImg.style.width = slider.offsetWidth + 'px';
+    }
+    syncAfterWidth();
+    window.addEventListener('resize', syncAfterWidth);
+
+    function setPosition(x) {
+      var rect = slider.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+      afterWrap.style.width = pct * 100 + '%';
+      handle.style.left = pct * 100 + '%';
+    }
+
+    slider.addEventListener('mousedown', function(e) { dragging = true; setPosition(e.clientX); e.preventDefault(); });
+    window.addEventListener('mousemove', function(e) { if (dragging) setPosition(e.clientX); });
+    window.addEventListener('mouseup', function() { dragging = false; });
+
+    slider.addEventListener('touchstart', function(e) { dragging = true; setPosition(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchmove', function(e) { if (dragging) setPosition(e.touches[0].clientX); });
+    window.addEventListener('touchend', function() { dragging = false; });
+  });
+</script>
+
+</body>
+</html>
